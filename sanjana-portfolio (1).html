@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanjana Srivastava – SEO Executive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0F1E;
+    --card: #141B2D;
+    --card2: #1A243A;
+    --accent: #00D4B4;
+    --accent2: #0096FF;
+    --text: #F0F4FF;
+    --muted: #8B9BB4;
+    --border: rgba(0, 212, 180, 0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10, 15, 30, 0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--accent); letter-spacing: -0.5px; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 100px 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(0,212,180,0.04) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(0,212,180,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-glow {
+    position: absolute; top: 20%; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,212,180,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { position: relative; z-index: 1; text-align: center; max-width: 800px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,212,180,0.1); border: 1px solid rgba(0,212,180,0.25);
+    border-radius: 50px; padding: 6px 16px; font-size: 0.8rem;
+    color: var(--accent); font-weight: 500; margin-bottom: 1.5rem;
+    letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  .hero-badge span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); display: inline-block; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+  .hero-name {
+    font-size: clamp(2.8rem, 7vw, 5.5rem); font-weight: 700;
+    line-height: 1.05; letter-spacing: -2px; margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, #F0F4FF 0%, #00D4B4 60%, #0096FF 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .hero-title { font-size: 1.2rem; color: var(--muted); font-weight: 400; margin-bottom: 2rem; letter-spacing: 0.05em; }
+  .hero-stats {
+    display: flex; gap: 2.5rem; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 2.5rem; padding: 1.5rem 2rem;
+    background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+    border-radius: 16px; backdrop-filter: blur(4px);
+  }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Space Grotesk', sans-serif; font-size: 2rem; font-weight: 700; color: var(--accent); line-height: 1; }
+  .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4px; }
+  .hero-summary { color: var(--muted); font-size: 1rem; line-height: 1.75; max-width: 620px; margin: 0 auto 2.5rem; }
+  .hero-cta {
+    display: inline-flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: var(--bg); padding: 12px 28px; border-radius: 8px;
+    font-weight: 600; font-size: 0.9rem; text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s; display: inline-block;
+  }
+  .btn-primary:hover { opacity: 0.9; transform: translateY(-2px); }
+  .btn-outline {
+    border: 1px solid var(--border); color: var(--text); padding: 12px 28px;
+    border-radius: 8px; font-weight: 500; font-size: 0.9rem; text-decoration: none;
+    transition: border-color 0.2s, background 0.2s; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--accent); background: rgba(0,212,180,0.06); }
+
+  /* SECTIONS */
+  section { padding: 80px 2rem; }
+  .section-inner { max-width: 1000px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .section-title { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 700; letter-spacing: -1px; margin-bottom: 3rem; }
+
+  /* ABOUT */
+  #about { background: var(--card); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .about-block h3 { font-size: 1rem; color: var(--accent); font-weight: 600; margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; }
+  .about-block p { color: var(--muted); line-height: 1.8; font-size: 0.95rem; }
+  .industry-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0.5rem; }
+  .tag {
+    background: rgba(0,212,180,0.08); border: 1px solid rgba(0,212,180,0.2);
+    color: var(--accent); border-radius: 6px; padding: 4px 12px;
+    font-size: 0.78rem; font-weight: 500;
+  }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+  .skill-item {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 16px;
+    display: flex; align-items: center; gap: 12px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .skill-item:hover { border-color: var(--accent); background: rgba(0,212,180,0.05); }
+  .skill-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  .skill-name { font-size: 0.875rem; font-weight: 500; color: var(--text); }
+
+  /* TOOLS */
+  #tools { background: var(--card); }
+  .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
+  .tool-card {
+    background: var(--card2); border: 1px solid var(--border);
+    border-radius: 14px; padding: 20px 16px; text-align: center;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: default;
+  }
+  .tool-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .tool-icon { font-size: 2rem; margin-bottom: 10px; display: block; }
+  .tool-name { font-size: 0.82rem; font-weight: 600; color: var(--text); }
+  .tool-cat { font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
+
+  /* SEO PROCESS */
+  #process { background: var(--bg); }
+  .process-flow {
+    display: flex; align-items: center; flex-wrap: wrap;
+    gap: 0; margin-top: 1rem;
+  }
+  .process-step {
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center; flex: 1; min-width: 90px;
+    position: relative; padding: 1.5rem 0.5rem;
+  }
+  .process-step::after {
+    content: '→';
+    position: absolute; right: -12px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--accent); font-size: 1.2rem; font-weight: 300;
+    line-height: 1;
+  }
+  .process-step:last-child::after { display: none; }
+  .step-num {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, rgba(0,212,180,0.15), rgba(0,150,255,0.15));
+    border: 1.5px solid rgba(0,212,180,0.35);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+    font-size: 0.9rem; color: var(--accent); margin-bottom: 10px;
+    flex-shrink: 0;
+  }
+  .step-label { font-size: 0.72rem; font-weight: 600; color: var(--text); line-height: 1.3; }
+  .step-icon { font-size: 1.2rem; margin-bottom: 6px; }
+
+  /* GSC REPORTS */
+  #reports { background: var(--card); }
+  .reports-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .report-card {
+    background: var(--card2); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+  }
+  .report-header { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+  .report-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .report-title { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.9rem; }
+  .report-body { padding: 20px; }
+  .metric-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+  .metric-row:last-child { border-bottom: none; }
+  .metric-label { font-size: 0.82rem; color: var(--muted); }
+  .metric-val { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.1rem; }
+  .metric-val.green { color: #00D4B4; }
+  .metric-val.blue { color: #0096FF; }
+  .report-note { font-size: 0.78rem; color: var(--muted); margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); line-height: 1.6; }
+
+  /* Screenshot embed cards */
+  .screenshot-note {
+    background: rgba(0,212,180,0.06); border: 1px dashed rgba(0,212,180,0.3);
+    border-radius: 10px; padding: 12px 16px; margin-top: 12px;
+    font-size: 0.78rem; color: var(--accent); text-align: center;
+  }
+
+  /* KEYWORD RANKING */
+  .ranking-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  .ranking-table th { text-align: left; padding: 10px 14px; color: var(--muted); font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1px solid var(--border); }
+  .ranking-table td { padding: 10px 14px; color: var(--text); border-bottom: 1px solid rgba(255,255,255,0.03); }
+  .rank-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, rgba(0,212,180,0.2), rgba(0,150,255,0.2));
+    border: 1px solid rgba(0,212,180,0.3); border-radius: 6px;
+    padding: 2px 10px; font-weight: 700; color: var(--accent);
+    font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem;
+  }
+
+  /* PROJECTS */
+  #projects { background: var(--bg); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .project-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 24px; transition: border-color 0.2s, transform 0.2s;
+  }
+  .project-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .project-type { font-size: 0.72rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+  .project-name { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .project-year { font-size: 0.78rem; color: var(--muted); margin-bottom: 1rem; }
+  .project-list { list-style: none; }
+  .project-list li { font-size: 0.82rem; color: var(--muted); padding: 4px 0; padding-left: 14px; position: relative; line-height: 1.5; }
+  .project-list li::before { content: '›'; position: absolute; left: 0; color: var(--accent); }
+
+  /* CERTIFICATIONS */
+  #certifications { background: var(--card); }
+  .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .cert-card {
+    background: var(--card2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px; display: flex; gap: 14px; align-items: flex-start;
+    transition: border-color 0.2s;
+  }
+  .cert-card:hover { border-color: var(--accent); }
+  .cert-icon { font-size: 1.8rem; flex-shrink: 0; }
+  .cert-name { font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
+  .cert-issuer { font-size: 0.78rem; color: var(--muted); }
+
+  /* CONTACT */
+  #contact { background: var(--bg); }
+  .contact-wrapper {
+    background: linear-gradient(135deg, rgba(0,212,180,0.06), rgba(0,150,255,0.06));
+    border: 1px solid var(--border); border-radius: 20px;
+    padding: 3rem; text-align: center;
+  }
+  .contact-title { font-size: 2rem; font-weight: 700; margin-bottom: 1rem; }
+  .contact-sub { color: var(--muted); margin-bottom: 2.5rem; }
+  .contact-links { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+  .contact-link {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 20px; text-decoration: none;
+    color: var(--text); font-size: 0.9rem; font-weight: 500;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .contact-link:hover { border-color: var(--accent); background: rgba(0,212,180,0.06); color: var(--accent); }
+  .contact-icon { font-size: 1.2rem; }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 2rem;
+    color: var(--muted); font-size: 0.8rem;
+    border-top: 1px solid var(--border);
+  }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* MOBILE */
+  @media (max-width: 700px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .process-flow { gap: 8px; }
+    .process-step::after { display: none; }
+    .process-step { min-width: 70px; }
+    .hero-stats { gap: 1.5rem; }
+    .contact-wrapper { padding: 2rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Sanjana S.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#reports">Reports</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-badge"><span></span> Available for Opportunities</div>
+    <h1 class="hero-name">Sanjana Srivastava</h1>
+    <p class="hero-title">SEO Executive &amp; Digital Marketing Specialist</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Client Domains</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">60%+</div>
+        <div class="stat-label">Organic Traffic Growth</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Websites Built</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3.5x</div>
+        <div class="stat-label">Avg Meta Ads ROAS</div>
+      </div>
+    </div>
+    <p class="hero-summary">Results-driven Digital Marketing Specialist with hands-on experience in SEO strategy, Meta Ads campaign management, and high-converting web design. Proven track record of helping businesses grow online through data-driven marketing, technical SEO, and performance advertising.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Get In Touch</a>
+      <a href="#reports" class="btn-outline">View SEO Reports</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <p class="section-label">Who I Am</p>
+    <h2 class="section-title">About Me</h2>
+    <div class="about-grid reveal">
+      <div>
+        <div class="about-block" style="margin-bottom:2rem">
+          <h3>My SEO Passion</h3>
+          <p>SEO is more than ranking — it's understanding how people search and giving them exactly what they need. I love the mix of analytics, strategy, and creative problem-solving that makes organic growth sustainable and measurable.</p>
+        </div>
+        <div class="about-block">
+          <h3>Career Objective</h3>
+          <p>To leverage my expertise in technical SEO, content optimization, and data-driven strategies to help businesses achieve top Google rankings and build lasting organic traffic that drives real business results.</p>
+        </div>
+      </div>
+      <div>
+        <div class="about-block">
+          <h3>Industries Worked With</h3>
+          <div class="industry-tags">
+            <span class="tag">Healthcare</span>
+            <span class="tag">Engineering Education</span>
+            <span class="tag">Pest Control</span>
+            <span class="tag">Solar Energy</span>
+            <span class="tag">Automobile</span>
+            <span class="tag">Sports Equipment</span>
+            <span class="tag">Electronics</span>
+            <span class="tag">Home Services</span>
+          </div>
+          <p style="margin-top:1.25rem">Currently working as Digital Marketing Specialist &amp; Website Designer at <strong style="color:var(--accent)">MyDigital Crown</strong>, Varanasi, building end-to-end SEO strategies for 10+ client domains while designing responsive websites with WordPress and Elementor.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <p class="section-label">Expertise</p>
+    <h2 class="section-title">SEO Skills</h2>
+    <div class="skills-grid reveal">
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Keyword Research</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Competitor Analysis</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">On-Page SEO</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Technical SEO</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Local SEO</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Off-Page SEO</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Content Optimization</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Google Search Console</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Google Analytics 4</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Google Tag Manager (Basic)</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Ahrefs</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">SEMrush</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Screaming Frog</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Google Keyword Planner</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">PageSpeed Insights</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Schema Markup</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">XML Sitemap</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Robots.txt</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Core Web Vitals</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="section-inner">
+    <p class="section-label">My Toolkit</p>
+    <h2 class="section-title">Tools I Use</h2>
+    <div class="tools-grid reveal">
+      <div class="tool-card">
+        <span class="tool-icon">📊</span>
+        <div class="tool-name">Google Search Console</div>
+        <div class="tool-cat">Performance Tracking</div>
+      </div>
+      <div class="tool-card">
+        <span class="tool-icon">📈</span>
+        <div class="tool-name">Google Analytics 4</div>
+        <div class="tool-cat">Traffic Analysis</div>
+      </div>
+      <div class="tool-card">
+        <span class="tool-icon">🔍</span>
+        <div class="tool-name">Ahrefs</div>
+        <div class="tool-cat">Backlink & Keyword</div>
+      </div>
+      <div class="tool-card">
+        <span class="tool-icon">🧪</span>
+        <div class="tool-name">SEMrush</div>
+        <div class="tool-cat">SEO Audit & Research</div>
+      </div>
+      <div class="tool-card">
+        <span class="tool-icon">🐸</span>
+        <div class="tool-name">Screaming Frog</div>
+        <div class="tool-cat">Technical Crawl</div>
+      </div>
+      <div class="tool-card">
+        <span class="tool-icon">🔑</span>
+        <div class="tool-name">Keyword Planner</div>
+        <div class="tool-cat">Keyword Research</div>
+      </div>
+      <div class="tool-card">
+        <span class="tool-icon">⚡</span>
+        <div class="tool-name">PageSpeed Insights</div>
+        <div class="tool-cat">Performance Testing</div>
+      </div>
+      <div class="tool-card">
+        <span class="tool-icon">🚦</span>
+        <div class="tool-name">GTmetrix</div>
+        <div class="tool-cat">Speed Optimization</div>
+      </div>
+      <div class="tool-card">
+        <span class="tool-icon">📍</span>
+        <div class="tool-name">Google Business Profile</div>
+        <div class="tool-cat">Local SEO</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEO PROCESS -->
+<section id="process">
+  <div class="section-inner">
+    <p class="section-label">How I Work</p>
+    <h2 class="section-title">My SEO Process</h2>
+    <div class="process-flow reveal">
+      <div class="process-step">
+        <div class="step-icon">🔎</div>
+        <div class="step-num">01</div>
+        <div class="step-label">Website<br>Audit</div>
+      </div>
+      <div class="process-step">
+        <div class="step-icon">🔑</div>
+        <div class="step-num">02</div>
+        <div class="step-label">Keyword<br>Research</div>
+      </div>
+      <div class="process-step">
+        <div class="step-icon">🏆</div>
+        <div class="step-num">03</div>
+        <div class="step-label">Competitor<br>Analysis</div>
+      </div>
+      <div class="process-step">
+        <div class="step-icon">📝</div>
+        <div class="step-num">04</div>
+        <div class="step-label">On-Page<br>SEO</div>
+      </div>
+      <div class="process-step">
+        <div class="step-icon">⚙️</div>
+        <div class="step-num">05</div>
+        <div class="step-label">Technical<br>SEO</div>
+      </div>
+      <div class="process-step">
+        <div class="step-icon">✍️</div>
+        <div class="step-num">06</div>
+        <div class="step-label">Content<br>Optimization</div>
+      </div>
+      <div class="process-step">
+        <div class="step-icon">🔗</div>
+        <div class="step-num">07</div>
+        <div class="step-label">Off-Page<br>SEO</div>
+      </div>
+      <div class="process-step">
+        <div class="step-icon">📊</div>
+        <div class="step-num">08</div>
+        <div class="step-label">Performance<br>Tracking</div>
+      </div>
+      <div class="process-step">
+        <div class="step-icon">📋</div>
+        <div class="step-num">09</div>
+        <div class="step-label">Reporting</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEO REPORTS -->
+<section id="reports">
+  <div class="section-inner">
+    <p class="section-label">Proof of Results</p>
+    <h2 class="section-title">SEO Reports</h2>
+    <div class="reports-grid reveal">
+
+      <!-- titindia.com GSC -->
+      <div class="report-card">
+        <div class="report-header">
+          <div class="report-dot" style="background:#00D4B4"></div>
+          <div class="report-title">titindia.com — Google Search Console</div>
+        </div>
+        <div class="report-body">
+          <div style="font-size:0.75rem;color:var(--muted);margin-bottom:12px">Last 28 days · Web Search</div>
+          <div class="metric-row">
+            <span class="metric-label">Total Clicks</span>
+            <span class="metric-val green">810</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Total Impressions</span>
+            <span class="metric-val blue">23.9K</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Average CTR</span>
+            <span class="metric-val green">3.4%</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Average Position</span>
+            <span class="metric-val" style="color:#F0F4FF">11.3</span>
+          </div>
+          <p class="report-note">Engineering course provider ranking in top-11 positions for 100+ location-based keywords across India.</p>
+          <div class="screenshot-note">📸 Screenshot captured from Google Search Console · July 2026</div>
+        </div>
+      </div>
+
+      <!-- superpestcontrol.in GSC -->
+      <div class="report-card">
+        <div class="report-header">
+          <div class="report-dot" style="background:#0096FF"></div>
+          <div class="report-title">superpestcontrol.in — Google Search Console</div>
+        </div>
+        <div class="report-body">
+          <div style="font-size:0.75rem;color:var(--muted);margin-bottom:12px">Last 28 days · Web Search</div>
+          <div class="metric-row">
+            <span class="metric-label">Total Clicks</span>
+            <span class="metric-val green">177</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Total Impressions</span>
+            <span class="metric-val blue">18.2K</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Average CTR</span>
+            <span class="metric-val green">1%</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Average Position</span>
+            <span class="metric-val" style="color:#F0F4FF">12.6</span>
+          </div>
+          <p class="report-note">Pest control company growing impressions steadily — CTR optimization opportunity in progress through meta description A/B testing.</p>
+          <div class="screenshot-note">📸 Screenshot captured from Google Search Console · July 2026</div>
+        </div>
+      </div>
+
+      <!-- Keyword Ranking Report -->
+      <div class="report-card" style="grid-column: 1 / -1;">
+        <div class="report-header">
+          <div class="report-dot" style="background:#F59E0B"></div>
+          <div class="report-title">titindia.com — Keyword Ranking Report (Sample)</div>
+        </div>
+        <div class="report-body">
+          <div style="font-size:0.75rem;color:var(--muted);margin-bottom:12px">Showing top keywords · June 2026 · Source: Internal Rank Tracker</div>
+          <div style="overflow-x:auto">
+            <table class="ranking-table">
+              <thead>
+                <tr>
+                  <th>Keyword</th>
+                  <th>Rank</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>CAESAR II Course in Nashik</td><td><span class="rank-badge">#1</span></td></tr>
+                <tr><td>CAESAR II Course in Rajkot</td><td><span class="rank-badge">#1</span></td></tr>
+                <tr><td>CAESAR II Course in Surat</td><td><span class="rank-badge">#1</span></td></tr>
+                <tr><td>STAAD Pro Course in Aurangabad</td><td><span class="rank-badge">#1</span></td></tr>
+                <tr><td>Instrumentation Control Course in Pune</td><td><span class="rank-badge">#1</span></td></tr>
+                <tr><td>Instrumentation Control Course in Ahmedabad</td><td><span class="rank-badge">#1</span></td></tr>
+                <tr><td>Advance Pipe Stress Engineering Course in Ahmedabad</td><td><span class="rank-badge">#1</span></td></tr>
+                <tr><td>E3D Piping Course in Bangalore</td><td><span class="rank-badge">#1</span></td></tr>
+                <tr><td>Piping Engineering Course in Surat</td><td><span class="rank-badge">#1</span></td></tr>
+                <tr><td>Process Engineering Course in Vizag</td><td><span class="rank-badge">#1</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="report-note">100+ location-based keywords ranking at #1 across major Indian cities. Achieved through systematic local SEO, city-specific landing pages, and structured internal linking.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- KEY PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <p class="section-label">Case Studies</p>
+    <h2 class="section-title">Key Projects</h2>
+    <div class="projects-grid reveal">
+      <div class="project-card">
+        <div class="project-type">SEO Ranking Improvement</div>
+        <div class="project-name">Trinket Institute of Mumbai</div>
+        <div class="project-year">📅 2026 · Varanasi</div>
+        <ul class="project-list">
+          <li>Executed targeted SEO strategies to improve Google rankings for engineering course keywords</li>
+          <li>Optimized website structure, meta tags, and local SEO via Google Business Profile</li>
+          <li>Increased organic traffic and improved overall search engine visibility</li>
+        </ul>
+      </div>
+      <div class="project-card">
+        <div class="project-type">Digital Marketing & SEO</div>
+        <div class="project-name">Clean And Shine</div>
+        <div class="project-year">📅 2026 · Kolkata</div>
+        <ul class="project-list">
+          <li>Optimized Google Business Profile for local visibility in Kolkata market</li>
+          <li>Executed on-page and off-page SEO strategy for cleaning services niche</li>
+          <li>Increased organic traffic through targeted local keyword optimization</li>
+        </ul>
+      </div>
+      <div class="project-card">
+        <div class="project-type">SEO Ranking Improvement</div>
+        <div class="project-name">Super Pest Control</div>
+        <div class="project-year">📅 2026 · Mumbai</div>
+        <ul class="project-list">
+          <li>Achieved 18.2K impressions in 28 days through technical + local SEO</li>
+          <li>Optimized meta tags and structured data for pest control service pages</li>
+          <li>Improved average position to 12.6 with ongoing CTR optimization</li>
+        </ul>
+      </div>
+      <div class="project-card">
+        <div class="project-type">Digital Marketing & SEO</div>
+        <div class="project-name">Care Hospital</div>
+        <div class="project-year">📅 2026 · Varanasi</div>
+        <ul class="project-list">
+          <li>Executed healthcare SEO strategies with strict E-E-A-T compliance</li>
+          <li>Optimized local SEO and Google Business Profile for hospital services</li>
+          <li>Built targeted landing pages for specific medical specialties</li>
+        </ul>
+      </div>
+      <div class="project-card" style="border-color:rgba(0,212,180,0.3)">
+        <div class="project-type">Website Design + SEO · Own Project</div>
+        <div class="project-name">Shashi Solar Energy</div>
+        <div class="project-year">📅 2026 – Present · Varanasi</div>
+        <ul class="project-list">
+          <li>Designed and developed full website from scratch per UX/UI best practices</li>
+          <li>Executed SEO strategy targeting solar energy keywords across India</li>
+          <li>Optimized Google Business Profile and local search presence</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-inner">
+    <p class="section-label">Credentials</p>
+    <h2 class="section-title">Certifications</h2>
+    <div class="cert-grid reveal">
+      <div class="cert-card">
+        <div class="cert-icon">🎓</div>
+        <div>
+          <div class="cert-name">Digital Marketing Certification</div>
+          <div class="cert-issuer">Team Institute, Varanasi</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🎓</div>
+        <div>
+          <div class="cert-name">Digital Marketing Certification</div>
+          <div class="cert-issuer">Pankaj Kumar SEO</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🖥️</div>
+        <div>
+          <div class="cert-name">Website Designer Certificate</div>
+          <div class="cert-issuer">Team Institute, Varanasi</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🎨</div>
+        <div>
+          <div class="cert-name">Graphics Designer Certificate</div>
+          <div class="cert-issuer">Team Institute, Varanasi</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🎓</div>
+        <div>
+          <div class="cert-name">Bachelor of Commerce (B.Com)</div>
+          <div class="cert-issuer">Jagatpur P.G. College, University of India</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-wrapper reveal">
+      <h2 class="contact-title">Let's Work Together</h2>
+      <p class="contact-sub">Looking for an SEO Executive who delivers measurable results? I'd love to discuss how I can help grow your organic traffic.</p>
+      <div class="contact-links">
+        <a href="mailto:sanjana08062001@gmail.com" class="contact-link">
+          <span class="contact-icon">✉️</span>
+          sanjana08062001@gmail.com
+        </a>
+        <a href="tel:+917052640166" class="contact-link">
+          <span class="contact-icon">📞</span>
+          +91 7052640166
+        </a>
+        <a href="https://linkedin.com/in/sanjana-srivanstava" target="_blank" class="contact-link">
+          <span class="contact-icon">💼</span>
+          LinkedIn Profile
+        </a>
+        <a href="#" class="contact-link">
+          <span class="contact-icon">📍</span>
+          Varanasi, Uttar Pradesh
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Sanjana Srivastava · SEO Executive &amp; Digital Marketing Specialist · Varanasi, India</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Animated counters in hero
+  function animateCounter(el, target, suffix = '') {
+    let start = 0;
+    const duration = 1800;
+    const startTime = performance.now();
+    const isDecimal = target % 1 !== 0;
+    function update(now) {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const val = isDecimal ? (eased * target).toFixed(1) : Math.floor(eased * target);
+      el.textContent = val + suffix;
+      if (progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+
+  const heroObserver = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      const nums = document.querySelectorAll('.stat-num');
+      const data = [
+        { val: 5, suffix: '+' },
+        { val: 60, suffix: '%+' },
+        { val: 10, suffix: '+' },
+        { val: 3.5, suffix: 'x' }
+      ];
+      nums.forEach((el, i) => animateCounter(el, data[i].val, data[i].suffix));
+      heroObserver.disconnect();
+    }
+  }, { threshold: 0.5 });
+  heroObserver.observe(document.querySelector('.hero-stats'));
+</script>
+</body>
+</html>
